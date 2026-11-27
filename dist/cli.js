@@ -13,7 +13,11 @@ var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require
   throw Error('Dynamic require of "' + x + '" is not supported');
 });
 var __commonJS = (cb, mod) => function __require2() {
-  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  try {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  } catch (e) {
+    throw mod = 0, e;
+  }
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
@@ -3136,51 +3140,117 @@ import { join } from "path";
 // src/prices.json
 var prices_default = {
   _meta: {
-    updated: "2026-06",
+    updated: "2026-10",
     currency: "USD",
-    note: "Best-effort public list prices in USD per 1,000,000 tokens. Prices change and your negotiated rate may differ. Override any of these by dropping a .receipt/prices.json in your repo; it is merged over these defaults. Unverified entries are marked verified:false and flagged on the receipt."
+    note: "Public list prices in USD per 1,000,000 tokens, checked 2026-10-28 against each provider's pricing page. Models with prompt-size tiers (Haiku 5.5 over 100k, Gemini Pro and Grok over 200k, GPT over 272k) are priced at the standard lower tier. Prices change and your negotiated rate may differ. Override any of these by dropping a .receipt/prices.json in your repo; it is merged over these defaults. Entries marked verified:false could not be confirmed against a current price page and are flagged on the receipt."
   },
   models: {
-    "claude-opus-4-8": { input: 15, output: 75, tools: { web_search_requests: 0.01 } },
-    "claude-opus-4-7": { input: 15, output: 75, tools: { web_search_requests: 0.01 } },
+    "claude-fable-5-1": { input: 10, output: 50, cacheRead: 0.25, tools: { web_search_requests: 0.01 } },
+    "claude-fable-5": { input: 10, output: 50, cacheRead: 1, tools: { web_search_requests: 0.01 } },
+    "claude-opus-5-5": { input: 4, output: 20, cacheRead: 0.2, tools: { web_search_requests: 0.01 } },
+    "claude-opus-5": { input: 5, output: 25, tools: { web_search_requests: 0.01 } },
+    "claude-opus-4-8": { input: 5, output: 25, tools: { web_search_requests: 0.01 } },
+    "claude-opus-4-7": { input: 5, output: 25, tools: { web_search_requests: 0.01 } },
+    "claude-opus-4-6": { input: 5, output: 25, tools: { web_search_requests: 0.01 } },
+    "claude-opus-4-5": { input: 5, output: 25, tools: { web_search_requests: 0.01 } },
     "claude-opus-4-1": { input: 15, output: 75 },
     "claude-opus-4": { input: 15, output: 75 },
+    "claude-sonnet-5-5": { input: 2, output: 10, cacheRead: 0.1, tools: { web_search_requests: 0.01 } },
+    "claude-sonnet-5": { input: 2, output: 10, cacheRead: 0.2, tools: { web_search_requests: 0.01 } },
     "claude-sonnet-4-6": { input: 3, output: 15, tools: { web_search_requests: 0.01 } },
     "claude-sonnet-4-5": { input: 3, output: 15 },
     "claude-sonnet-4": { input: 3, output: 15 },
+    "claude-haiku-5-5": { input: 0.1, output: 0.5, cacheRead: 0.01 },
     "claude-haiku-4-5": { input: 1, output: 5 },
-    "claude-3-7-sonnet": { input: 3, output: 15 },
-    "claude-3-5-sonnet": { input: 3, output: 15 },
     "claude-3-5-haiku": { input: 0.8, output: 4 },
-    "claude-3-opus": { input: 15, output: 75 },
-    "claude-3-haiku": { input: 0.25, output: 1.25 },
-    "claude-fable-5": { input: 3, output: 15, verified: false },
-    "gpt-4o": { input: 2.5, output: 10, cacheRead: 1.25 },
-    "gpt-4o-mini": { input: 0.15, output: 0.6, cacheRead: 0.075 },
+    "claude-3-7-sonnet": { input: 3, output: 15, verified: false },
+    "claude-3-5-sonnet": { input: 3, output: 15, verified: false },
+    "claude-3-opus": { input: 15, output: 75, verified: false },
+    "claude-3-haiku": { input: 0.25, output: 1.25, verified: false },
+    "gpt-6-astra": { input: 10, output: 50, cacheRead: 1 },
+    "gpt-6.1-sol": { input: 2, output: 10, cacheRead: 0.1 },
+    "gpt-6.1-terra": { input: 1, output: 5, cacheRead: 0.05 },
+    "gpt-6-sol": { input: 2, output: 10, cacheRead: 0.2 },
+    "gpt-6-luna": { input: 0.1, output: 0.5, cacheRead: 0.01 },
+    "gpt-5.6-sol": { input: 4, output: 20, cacheRead: 0.4 },
+    "gpt-5.6-terra": { input: 2, output: 12, cacheRead: 0.2 },
+    "gpt-5.6-luna": { input: 0.2, output: 1.2, cacheRead: 0.02 },
+    "gpt-5.5": { input: 5, output: 30, cacheRead: 0.5 },
+    "gpt-5.5-pro": { input: 30, output: 180, cacheRead: 30 },
+    "gpt-5.4": { input: 2.5, output: 15, cacheRead: 0.25 },
+    "gpt-5.4-pro": { input: 30, output: 180, cacheRead: 30 },
+    "gpt-5.4-mini": { input: 0.75, output: 4.5, cacheRead: 0.075 },
+    "gpt-5.4-nano": { input: 0.2, output: 1.25, cacheRead: 0.02 },
+    "gpt-5.3-codex": { input: 1.75, output: 14, cacheRead: 0.175 },
+    "gpt-5.2": { input: 1.75, output: 14, cacheRead: 0.175 },
+    "gpt-5.2-pro": { input: 21, output: 168, cacheRead: 21 },
+    "gpt-5.1": { input: 1.25, output: 10, cacheRead: 0.125 },
+    "gpt-5": { input: 1.25, output: 10, cacheRead: 0.125 },
+    "gpt-5-mini": { input: 0.25, output: 2, cacheRead: 0.025 },
+    "gpt-5-nano": { input: 0.05, output: 0.4, cacheRead: 5e-3 },
+    "gpt-5-pro": { input: 15, output: 120, cacheRead: 15 },
     "gpt-4.1": { input: 2, output: 8, cacheRead: 0.5 },
     "gpt-4.1-mini": { input: 0.4, output: 1.6, cacheRead: 0.1 },
     "gpt-4.1-nano": { input: 0.1, output: 0.4, cacheRead: 0.025 },
-    o3: { input: 2, output: 8, cacheRead: 0.5, verified: false },
-    "o4-mini": { input: 1.1, output: 4.4, cacheRead: 0.275, verified: false },
-    "gpt-4-turbo": { input: 10, output: 30 },
-    "gpt-3.5-turbo": { input: 0.5, output: 1.5 },
-    "gemini-2.5-pro": { input: 1.25, output: 10, verified: false },
-    "gemini-2.5-flash": { input: 0.3, output: 2.5, verified: false },
+    "gpt-4o": { input: 2.5, output: 10, cacheRead: 1.25 },
+    "gpt-4o-mini": { input: 0.15, output: 0.6, cacheRead: 0.075 },
+    o3: { input: 2, output: 8, cacheRead: 0.5 },
+    "o4-mini": { input: 1.1, output: 4.4, cacheRead: 0.275 },
+    "gpt-4-turbo": { input: 10, output: 30, cacheRead: 10 },
+    "gpt-3.5-turbo": { input: 0.5, output: 1.5, cacheRead: 0.5 },
+    "gemini-4-argon": { input: 2, output: 10, cacheRead: 0.1 },
+    "gemini-3.8-flash": { input: 0.75, output: 3.75, cacheRead: 0.075 },
+    "gemini-3.6-flash": { input: 0.75, output: 3.75, cacheRead: 0.075 },
+    "gemini-3.5-flash-lite": { input: 0.3, output: 2.5, cacheRead: 0.03 },
+    "gemini-3.1-flash-lite": { input: 0.25, output: 1.5, cacheRead: 0.025 },
+    "gemini-3.1-pro-preview": { input: 2, output: 12, cacheRead: 0.2 },
+    "gemini-3-flash-preview": { input: 0.5, output: 3, cacheRead: 0.05 },
+    "gemini-2.5-pro": { input: 1.25, output: 10, cacheRead: 0.125 },
+    "gemini-2.5-flash": { input: 0.3, output: 2.5, cacheRead: 0.03 },
+    "gemini-2.5-flash-lite": { input: 0.1, output: 0.4, cacheRead: 0.01 },
     "gemini-2.0-flash": { input: 0.1, output: 0.4, verified: false },
-    haiku: { input: 1, output: 5 },
-    sonnet: { input: 3, output: 15 },
-    opus: { input: 15, output: 75 }
+    "grok-4.7": { input: 2, output: 6, cacheRead: 0.5 },
+    "grok-4.6": { input: 2, output: 6, cacheRead: 0.5 },
+    "grok-4.5": { input: 2, output: 6, cacheRead: 0.3 },
+    "grok-4.3": { input: 1.25, output: 2.5, cacheRead: 0.2 },
+    "grok-4.20-0309-reasoning": { input: 1.25, output: 2.5, cacheRead: 0.2 },
+    "grok-4.20-0309-non-reasoning": { input: 1.25, output: 2.5, cacheRead: 0.2 },
+    "grok-4.20-multi-agent-0309": { input: 1.25, output: 2.5, cacheRead: 0.2 },
+    "grok-build-0.1": { input: 1, output: 2, cacheRead: 0.2 },
+    haiku: { input: 0.1, output: 0.5, cacheRead: 0.01 },
+    sonnet: { input: 2, output: 10, cacheRead: 0.1 },
+    opus: { input: 4, output: 20, cacheRead: 0.2 }
   },
   prefixes: [
-    { match: "claude-opus", model: "claude-opus-4-8" },
-    { match: "claude-sonnet", model: "claude-sonnet-4-6" },
-    { match: "claude-haiku", model: "claude-haiku-4-5" },
+    { match: "claude-opus-5-5", model: "claude-opus-5-5" },
+    { match: "claude-opus-5", model: "claude-opus-5" },
+    { match: "claude-opus-4-8", model: "claude-opus-4-8" },
+    { match: "claude-opus-4-7", model: "claude-opus-4-7" },
+    { match: "claude-opus-4-6", model: "claude-opus-4-6" },
+    { match: "claude-opus-4-5", model: "claude-opus-4-5" },
+    { match: "claude-opus-4-1", model: "claude-opus-4-1" },
+    { match: "claude-opus-4", model: "claude-opus-4" },
+    { match: "claude-opus", model: "claude-opus-5-5" },
+    { match: "claude-sonnet-5-5", model: "claude-sonnet-5-5" },
+    { match: "claude-sonnet-5", model: "claude-sonnet-5" },
+    { match: "claude-sonnet-4-6", model: "claude-sonnet-4-6" },
+    { match: "claude-sonnet-4-5", model: "claude-sonnet-4-5" },
+    { match: "claude-sonnet-4", model: "claude-sonnet-4" },
+    { match: "claude-sonnet", model: "claude-sonnet-5-5" },
+    { match: "claude-haiku-5-5", model: "claude-haiku-5-5" },
+    { match: "claude-haiku-4-5", model: "claude-haiku-4-5" },
+    { match: "claude-haiku", model: "claude-haiku-5-5" },
+    { match: "claude-fable-5-1", model: "claude-fable-5-1" },
+    { match: "claude-fable-5", model: "claude-fable-5" },
+    { match: "claude-fable", model: "claude-fable-5-1" },
     { match: "claude-3-5-sonnet", model: "claude-3-5-sonnet" },
     { match: "gpt-4o-mini", model: "gpt-4o-mini" },
     { match: "gpt-4o", model: "gpt-4o" },
+    { match: "gpt-4.1-nano", model: "gpt-4.1-nano" },
     { match: "gpt-4.1-mini", model: "gpt-4.1-mini" },
     { match: "gpt-4.1", model: "gpt-4.1" },
     { match: "gemini-2.5-pro", model: "gemini-2.5-pro" },
+    { match: "gemini-2.5-flash-lite", model: "gemini-2.5-flash-lite" },
     { match: "gemini-2.5-flash", model: "gemini-2.5-flash" }
   ]
 };
@@ -3288,9 +3358,10 @@ function providerOf(model) {
   const m = model.toLowerCase();
   if (m.includes("claude") || m === "opus" || m === "sonnet" || m === "haiku" || m.includes("fable"))
     return "anthropic";
-  if (m.startsWith("gpt") || m.startsWith("o1") || m.startsWith("o3") || m.startsWith("o4"))
+  if (m.startsWith("gpt") || m.startsWith("codex") || m.startsWith("o1") || m.startsWith("o3") || m.startsWith("o4"))
     return "openai";
   if (m.includes("gemini")) return "google";
+  if (m.startsWith("grok")) return "xai";
   return "unknown";
 }
 
@@ -3525,14 +3596,15 @@ var PROVIDER_BADGE = {
   anthropic: "\u25C6",
   openai: "\u25CB",
   google: "\u25B3",
+  xai: "\u25A1",
   unknown: "\xB7"
 };
 function renderMarkdown(receipt, opts = {}) {
   const { currency } = receipt;
   const lines = [];
   lines.push(COMMENT_MARKER);
-  const scope = receipt.branch ? ` \u2014 \`${receipt.branch}\`` : "";
-  lines.push(`### \u{1F9FE} Receipt${scope}`);
+  const scope = receipt.branch ? `: \`${receipt.branch}\`` : "";
+  lines.push(`### Receipt${scope}`);
   lines.push("");
   if (receipt.entryCount === 0) {
     lines.push("No AI usage recorded for this branch yet.");
@@ -3553,7 +3625,7 @@ function renderMarkdown(receipt, opts = {}) {
     const flag = frac > 1 ? "\u{1F534}" : frac > 0.8 ? "\u{1F7E1}" : "\u{1F7E2}";
     const verdict = frac > 1 ? `over budget by ${money(receipt.total - opts.budget.perPr, currency)}` : `${money(opts.budget.perPr - receipt.total, currency)} left`;
     lines.push(
-      `${flag} \`${progressBar(frac)}\` ${pct(frac)} of ${money(opts.budget.perPr, currency)} budget \u2014 ${verdict}`
+      `${flag} \`${progressBar(frac)}\` ${pct(frac)} of ${money(opts.budget.perPr, currency)} budget, ${verdict}`
     );
     lines.push("");
   }
@@ -3567,7 +3639,7 @@ function renderMarkdown(receipt, opts = {}) {
   lines.push("| --- | --: | --: | --: | --: | --: |");
   for (const m of receipt.byModel) {
     const badge = PROVIDER_BADGE[m.provider] ?? "\xB7";
-    const cost = m.priced ? money(m.costUsd, currency) : "\u2014";
+    const cost = m.priced ? money(m.costUsd, currency) : "n/a";
     lines.push(
       `| ${badge} \`${m.model}\` | ${m.calls} | ${tokens(m.inputTokens)} | ${tokens(m.outputTokens)} | ${tokens(m.cacheReadTokens + m.cacheWriteTokens)} | ${cost} |`
     );
@@ -3602,7 +3674,7 @@ function renderMarkdown(receipt, opts = {}) {
 function footer(opts) {
   const url = opts.repoUrl ?? "https://github.com/noah-thing/receipt";
   const priced = opts.priceUpdated ? ` \xB7 prices as of ${opts.priceUpdated}` : "";
-  return `<sub>\u{1F9FE} [Receipt](${url}) \xB7 measured from real token usage${priced}</sub>`;
+  return `<sub>[Receipt](${url}) \xB7 measured from real token usage${priced}</sub>`;
 }
 function renderText(receipt) {
   const c = receipt.currency;
@@ -3618,7 +3690,7 @@ function renderText(receipt) {
     `${"model".padEnd(nameW)}  ${"calls".padStart(6)}  ${"in".padStart(7)}  ${"out".padStart(7)}  ${"cache".padStart(7)}  ${"cost".padStart(9)}`
   );
   for (const m of receipt.byModel) {
-    const cost = m.priced ? money(m.costUsd, c) : "\u2014";
+    const cost = m.priced ? money(m.costUsd, c) : "n/a";
     out.push(
       `${m.model.padEnd(nameW)}  ${String(m.calls).padStart(6)}  ${tokens(m.inputTokens).padStart(7)}  ${tokens(m.outputTokens).padStart(7)}  ${tokens(m.cacheReadTokens + m.cacheWriteTokens).padStart(7)}  ${cost.padStart(9)}`
     );
@@ -3752,6 +3824,89 @@ async function importClaudeCode(opts) {
   return out;
 }
 
+// src/importers/codex.ts
+import { createInterface as createInterface2 } from "readline";
+import { createReadStream as createReadStream2 } from "fs";
+import { homedir as homedir2 } from "os";
+import { join as join6 } from "path";
+function defaultCodexDir() {
+  return join6(process.env.CODEX_HOME ?? join6(homedir2(), ".codex"), "sessions");
+}
+async function importCodex(opts) {
+  const dir = opts.dir ?? defaultCodexDir();
+  const sinceMs = opts.sinceTs ? new Date(opts.sinceTs).getTime() : void 0;
+  const seen = opts.seen ?? /* @__PURE__ */ new Set();
+  const out = [];
+  const dedupeWithin = /* @__PURE__ */ new Set();
+  for (const file of jsonlFiles(dir)) {
+    const rl = createInterface2({
+      input: createReadStream2(file, { encoding: "utf8" }),
+      crlfDelay: Infinity
+    });
+    let sessionCwd;
+    let branch;
+    const turns = /* @__PURE__ */ new Map();
+    let lastTurn;
+    for await (const line of rl) {
+      const interesting = line.includes('"token_usage_record"') || line.includes('"turn_context"') || line.includes('"session_meta"');
+      if (!interesting) continue;
+      let o;
+      try {
+        o = JSON.parse(line);
+      } catch {
+        continue;
+      }
+      const p = o.payload;
+      if (!p) continue;
+      if (o.type === "session_meta") {
+        sessionCwd = p.cwd;
+        branch = p.git?.branch && p.git.branch !== "HEAD" ? p.git.branch : void 0;
+        continue;
+      }
+      if (o.type === "turn_context") {
+        lastTurn = { model: p.model, cwd: p.cwd };
+        if (p.turn_id) turns.set(p.turn_id, lastTurn);
+        continue;
+      }
+      if (o.type !== "token_usage_record" || !p.usage) continue;
+      const turn = (p.turn_id ? turns.get(p.turn_id) : void 0) ?? lastTurn;
+      const model = turn?.model;
+      if (!model) continue;
+      const cwd = turn?.cwd ?? sessionCwd;
+      if (!opts.all && opts.repoRoot && !insideRepo(cwd, opts.repoRoot)) continue;
+      if (opts.branch && branch !== opts.branch) continue;
+      const ts = o.timestamp ?? (/* @__PURE__ */ new Date(0)).toISOString();
+      if (sinceMs !== void 0 && new Date(ts).getTime() < sinceMs) continue;
+      const id = p.response_id;
+      if (id) {
+        if (seen.has(id) || dedupeWithin.has(id)) continue;
+        dedupeWithin.add(id);
+      }
+      const total = p.usage.input_tokens ?? 0;
+      const cached = Math.min(p.usage.cached_input_tokens ?? 0, total);
+      const partial = {
+        model,
+        inputTokens: total - cached,
+        outputTokens: p.usage.output_tokens ?? 0,
+        cacheReadTokens: cached,
+        cacheWrite5mTokens: 0,
+        cacheWrite1hTokens: 0
+      };
+      out.push({
+        ts,
+        source: "codex",
+        provider: providerOf(model),
+        costUsd: opts.pricing.cost(partial),
+        ...partial,
+        requestId: id,
+        git: { branch, repo: opts.repo }
+      });
+    }
+  }
+  out.sort((a, b) => a.ts.localeCompare(b.ts));
+  return out;
+}
+
 // src/importers/generic.ts
 import { readFileSync as readFileSync5 } from "fs";
 function num(o, ...keys) {
@@ -3826,7 +3981,7 @@ import { createServer } from "http";
 
 // src/usage.ts
 import { existsSync as existsSync6, mkdirSync as mkdirSync3, readdirSync as readdirSync2, readFileSync as readFileSync6, statSync as statSync2, writeFileSync as writeFileSync2 } from "fs";
-import { dirname as dirname4, join as join6 } from "path";
+import { dirname as dirname4, join as join7 } from "path";
 var FIVE_HOURS_MS = 5 * 60 * 60 * 1e3;
 var WEEK_MS = 7 * 24 * 60 * 60 * 1e3;
 var PLAN_PRESETS = {
@@ -3960,7 +4115,7 @@ function whereItWent(receipt) {
 function whatIf(receipt, pricing, cheaper) {
   const top = receipt.byModel.find((m) => m.priced && m.costUsd > 0);
   if (!top) return void 0;
-  cheaper = cheaper ?? pricing.cheapestModel(top.provider) ?? "claude-haiku-4-5";
+  cheaper = cheaper ?? pricing.cheapestModel(top.provider) ?? "claude-haiku-5-5";
   if (top.model === cheaper) return void 0;
   const readTokens = { inputTokens: top.inputTokens, cacheReadTokens: top.cacheReadTokens };
   const base = {
@@ -4051,7 +4206,7 @@ function taskImpact(taskTokens, budget) {
   };
 }
 function limitsPath(root) {
-  return join6(root, ".receipt", "limits.json");
+  return join7(root, ".receipt", "limits.json");
 }
 function readObservedBudget(root) {
   const path = limitsPath(root);
@@ -4121,10 +4276,10 @@ function estimateRepoTokens(root, maxFiles = 4e3) {
       if (seen >= maxFiles) return;
       if (ent.isDirectory()) {
         if (SKIP_DIRS.has(ent.name) || ent.name.startsWith(".")) continue;
-        walk(join6(dir, ent.name));
+        walk(join7(dir, ent.name));
       } else if (ent.isFile() && TEXT_EXT.test(ent.name)) {
         try {
-          const size = statSync2(join6(dir, ent.name)).size;
+          const size = statSync2(join7(dir, ent.name)).size;
           if (size <= 2e6) {
             chars += size;
             seen += 1;
@@ -4362,7 +4517,7 @@ function startProxy(opts) {
 // src/dashboard.ts
 import { createServer as createServer2 } from "http";
 import { readFileSync as readFileSync7 } from "fs";
-import { dirname as dirname5, join as join7 } from "path";
+import { dirname as dirname5, join as join8 } from "path";
 import { fileURLToPath } from "url";
 var totalTokens = (e) => e.inputTokens + e.outputTokens + e.cacheReadTokens + e.cacheWrite5mTokens + e.cacheWrite1hTokens;
 function buildDashboardData(entries, config = {}) {
@@ -4420,8 +4575,8 @@ function buildDashboardData(entries, config = {}) {
 function templatePath() {
   const here = dirname5(fileURLToPath(import.meta.url));
   for (const candidate of [
-    join7(here, "..", "dashboard", "template.html"),
-    join7(here, "dashboard", "template.html")
+    join8(here, "..", "dashboard", "template.html"),
+    join8(here, "dashboard", "template.html")
   ]) {
     try {
       readFileSync7(candidate);
@@ -4523,7 +4678,7 @@ function costDrivers(receipt) {
   const byCost = [...receipt.byModel].filter((m) => m.priced).sort((a, b) => b.costUsd - a.costUsd);
   const top = byCost[0];
   if (top && receipt.total > 0) {
-    out.push(`\`${top.model}\` \u2014 ${Math.round(top.costUsd / receipt.total * 100)}% of the spend`);
+    out.push(`\`${top.model}\`: ${Math.round(top.costUsd / receipt.total * 100)}% of the spend`);
   }
   const comp = whereItWent(receipt);
   const classes = [
@@ -4534,7 +4689,7 @@ function costDrivers(receipt) {
   ];
   classes.sort((a, b) => b[1] - a[1]);
   if (classes[0] && classes[0][1] > 0) {
-    out.push(`${classes[0][0]} \u2014 ${Math.round(classes[0][1] * 100)}% of the tokens`);
+    out.push(`${classes[0][0]}: ${Math.round(classes[0][1] * 100)}% of the tokens`);
   }
   if (receipt.retries > 0) out.push(`${receipt.retries} retr${receipt.retries === 1 ? "y" : "ies"}`);
   return out;
@@ -4553,7 +4708,7 @@ function recommend(receipt, pricing) {
       id: "cache-reuse",
       severity: "high",
       title: "Reuse your context instead of resending it",
-      detail: `Only ${Math.round(comp.cacheRead / Math.max(inputAll, 1e-9) * 100)}% of your input came from cache; the rest was fresh, billed roughly 10\xD7 higher for the exact same context. Keep the stable part of the prompt first and unchanged (same system prompt, same file order) so it caches, and avoid \`/clear\` mid-task \u2014 each clear throws the cache away and you pay full price to rebuild it. This is pure savings; the model still sees everything it did before.`,
+      detail: `Only ${Math.round(comp.cacheRead / Math.max(inputAll, 1e-9) * 100)}% of your input came from cache; the rest was fresh, billed roughly 10\xD7 higher for the exact same context. Keep the stable part of the prompt first and unchanged (same system prompt, same file order) so it caches, and avoid \`/clear\` mid-task. Each clear throws the cache away and you pay full price to rebuild it. This is pure savings; the model still sees everything it did before.`,
       impact: saving && saving > 0 ? `up to ~${money(saving, currency)} if it cached` : void 0
     });
   }
@@ -4563,7 +4718,7 @@ function recommend(receipt, pricing) {
       id: "model-mix",
       severity: wi.savedFrac >= 0.3 ? "high" : "medium",
       title: "Match the model to the task",
-      detail: `Most of this ran on \`${wi.fromModel}\`. Keep it for the real reasoning \u2014 but its plain file-reads and mechanical edits would cost a fraction on \`${wi.toModel}\` at the same quality for that kind of work. Send the easy parts down a tier and keep the hard thinking where it is.`,
+      detail: `Most of this ran on \`${wi.fromModel}\`. Keep it for the real reasoning, but its plain file-reads and mechanical edits would cost a fraction on \`${wi.toModel}\` at the same quality for that kind of work. Send the easy parts down a tier and keep the hard thinking where it is.`,
       impact: `~${money(wi.saved, currency)} \xB7 ${Math.round(wi.savedFrac * 100)}% of this`
     });
   }
@@ -4581,7 +4736,7 @@ function recommend(receipt, pricing) {
       id: "retries",
       severity: "medium",
       title: "Track down the retries",
-      detail: `${receipt.retries} ${receipt.retries === 1 ? "retry" : "retries"} across ${receipt.entryCount} calls (${Math.round(retryRate * 100)}%). Each one re-sends the full context and produces nothing new. They usually trace to a flaky tool, a malformed tool call, or transient overload \u2014 fixing the cause costs you no capability, just removes the wasted re-sends.`
+      detail: `${receipt.retries} ${receipt.retries === 1 ? "retry" : "retries"} across ${receipt.entryCount} calls (${Math.round(retryRate * 100)}%). Each one re-sends the full context and produces nothing new. They usually trace to a flaky tool, a malformed tool call, or transient overload. Fixing the cause costs you no capability, just removes the wasted re-sends.`
     });
   }
   const tools = Object.entries(receipt.toolTotals).filter(([, n]) => n > 0);
@@ -4591,7 +4746,7 @@ function recommend(receipt, pricing) {
       id: "tool-calls",
       severity: "low",
       title: "Mind the provider tool calls",
-      detail: `${toolTotal} provider tool call${toolTotal === 1 ? "" : "s"} (${tools.map(([t, n]) => `${n}\xD7 ${t.replace(/_/g, " ")}`).join(", ")}) are billed per request on top of tokens. Reuse results you'll need again, or scope searches more tightly \u2014 without skipping the ones that actually inform the work.`
+      detail: `${toolTotal} provider tool call${toolTotal === 1 ? "" : "s"} (${tools.map(([t, n]) => `${n}\xD7 ${t.replace(/_/g, " ")}`).join(", ")}) are billed per request on top of tokens. Reuse results you'll need again, or scope searches more tightly, without skipping the ones that actually inform the work.`
     });
   }
   if (receipt.unpricedModels.length > 0) {
@@ -4608,7 +4763,7 @@ function recommend(receipt, pricing) {
       id: "clean",
       severity: "low",
       title: "Already lean",
-      detail: `Good cache reuse, few retries, sensible model mix (grade ${grade.letter}). Nothing to cut without touching the actual work \u2014 keep an eye on it with \`receipt fuel\`.`
+      detail: `Good cache reuse, few retries, sensible model mix (grade ${grade.letter}). Nothing to cut without touching the actual work. Keep an eye on it with \`receipt fuel\`.`
     });
   }
   return recs.slice(0, 6);
@@ -4759,8 +4914,8 @@ function analyzeSession(session, now) {
     signals.push({
       key: "context-fill",
       severity: ctxSev,
-      detail: `Context is ~${Math.round(fill * 100)}% full (${Math.round(contextTokens / 1e3)}k of ${Math.round(contextWindow / 1e3)}k). Usable context is only ~50\u201365% of the window, so quality sags before it's "full."`,
-      action: ctxSev === "high" ? "/compact now (or start a fresh session) \u2014 past here, even the summary gets lossy" : "good moment to /compact \u2014 Anthropic suggests it around 50\u201360%, before quality dips"
+      detail: `Context is ~${Math.round(fill * 100)}% full (${Math.round(contextTokens / 1e3)}k of ${Math.round(contextWindow / 1e3)}k). Usable context is only ~50 to 65% of the window, so quality sags before it's "full."`,
+      action: ctxSev === "high" ? "/compact now (or start a fresh session): past here even the summary gets lossy" : "good moment to /compact, Anthropic suggests it around 50 to 60%, before quality dips"
     });
   }
   const turnSev = calls >= 25 ? "high" : calls >= 12 ? "watch" : "ok";
@@ -4786,7 +4941,7 @@ function analyzeSession(session, now) {
       signals.push({
         key: "cache-health",
         severity: cacheSev,
-        detail: `Only ${Math.round(cacheReadShare * 100)}% of cache activity is reuse \u2014 the context keeps changing, so cache (and coherence) reset each turn.`,
+        detail: `Only ${Math.round(cacheReadShare * 100)}% of cache activity is reuse. The context keeps changing, so cache (and coherence) reset each turn.`,
         action: "keep the stable parts (system prompt, key files) first and unchanged; let volatile context come last."
       });
     }
@@ -4803,7 +4958,7 @@ function analyzeSession(session, now) {
     signals.push({
       key: "looping",
       severity: "watch",
-      detail: `${recentRetries} retries in the last few turns \u2014 a sign the agent is stuck repeating an approach.`,
+      detail: `${recentRetries} retries in the last few turns: a sign the agent is stuck repeating an approach.`,
       action: "/rewind to before the loop and change approach, or restate the goal with an explicit success check."
     });
   }
@@ -4811,7 +4966,7 @@ function analyzeSession(session, now) {
     signals.push({
       key: "output-shrink",
       severity: "watch",
-      detail: `Responses are ~${Math.round(outputDecline * 100)}% shorter than earlier in the session \u2014 often a sign focus is slipping.`,
+      detail: `Responses are ~${Math.round(outputDecline * 100)}% shorter than earlier in the session, often a sign focus is slipping.`,
       action: "re-state the task and constraints in a fresh message, or /compact to clear the bloat."
     });
   }
@@ -5042,7 +5197,7 @@ function sourceNote(b) {
   if (b.source === "observed") return "from live rate-limit headers";
   if (b.source === "calibrated") return "calibrated from a real limit you hit";
   if (b.source === "custom") return "your custom budget";
-  return "estimated preset \u2014 run the proxy or `receipt calibrate` for real numbers";
+  return "estimated preset; run the proxy or `receipt calibrate` for real numbers";
 }
 function capacityPhrase(items) {
   if (items.length === 0) return "not enough left for a full task";
@@ -5051,7 +5206,7 @@ function capacityPhrase(items) {
 function usageBlockMarkdown(receipt, fuel2, extras = {}) {
   if (receipt.totalTokens === 0) return "";
   const lines = [];
-  lines.push("<details><summary>\u{1F50B} <b>Usage impact</b> \u2014 what this cost <i>you</i></summary>");
+  lines.push("<details><summary><b>Usage impact</b>: what this cost <i>you</i></summary>");
   lines.push("");
   const impact = taskImpact(receipt.totalTokens, fuel2.budget);
   if (impact && fuel2.budget) {
@@ -5065,12 +5220,12 @@ function usageBlockMarkdown(receipt, fuel2, extras = {}) {
   lines.push(`That's about **${inWorkUnits(receipt.totalTokens, fuel2.sizes)}** in your own work.`);
   const grade = efficiencyGrade(receipt);
   lines.push(
-    `Efficiency: **${grade.letter}** (${grade.score}/100) \u2014 ${Math.round(grade.cacheHitRate * 100)}% served from cache, ${receipt.retries} ${receipt.retries === 1 ? "retry" : "retries"}.`
+    `Efficiency: **${grade.letter}** (${grade.score}/100), ${Math.round(grade.cacheHitRate * 100)}% served from cache, ${receipt.retries} ${receipt.retries === 1 ? "retry" : "retries"}.`
   );
   if (extras.topTip) {
     const t = extras.topTip;
     lines.push(
-      `\u{1F4A1} **Biggest win:** ${t.title}${t.impact ? ` (${t.impact})` : ""}. Run \`receipt advice\` for the full list.`
+      `**Biggest win:** ${t.title}${t.impact ? ` (${t.impact})` : ""}. Run \`receipt advice\` for the full list.`
     );
   }
   if (extras.fun) {
@@ -5096,7 +5251,7 @@ function gaugeLine(label, w, now) {
 function renderFuel(fuel2, now, extras = {}) {
   const out = [];
   out.push("");
-  out.push(import_picocolors2.default.bold("\u{1F50B} Fuel \u2014 how much of you this is using"));
+  out.push(import_picocolors2.default.bold("Fuel: how much of you this is using"));
   out.push("");
   out.push(gaugeLine("5-hour window", fuel2.fiveHour, now));
   out.push(gaugeLine("weekly cap", fuel2.weekly, now));
@@ -5146,7 +5301,7 @@ function renderStatusline(fuel2, now) {
   if (fuel2.budget && fuel2.fiveHour.frac !== void 0) {
     parts.push(`resets ${until(now, fuel2.fiveHour.resetAt)}`);
   }
-  return "\u{1F50B} " + parts.join(" \xB7 ");
+  return parts.join(" \xB7 ");
 }
 function renderRecords(entries) {
   const r = records(entries);
@@ -5163,7 +5318,7 @@ function renderRecords(entries) {
   if (r.leanest) out.push(`\u{1FAB6} Leanest task:  ${import_picocolors2.default.bold(r.leanest.key)} ${import_picocolors2.default.dim(`(${tokens(r.leanest.tokens)} tokens)`)}`);
   if (r.latest && r.latestRank) {
     out.push(
-      `\u{1F4CD} Most recent:  ${import_picocolors2.default.bold(r.latest.key)} \u2014 #${r.latestRank} heaviest of ${r.priciest ? "all" : ""} your tasks`
+      `Most recent:  ${import_picocolors2.default.bold(r.latest.key)}, #${r.latestRank} heaviest of ${r.priciest ? "all" : ""} your tasks`
     );
   }
   if (r.streakUnderMedian > 0) {
@@ -5212,13 +5367,13 @@ function usageSummaryText(receipt, fuel2, extras = {}) {
   }
   head.push(`\u2248 ${inWorkUnits(receipt.totalTokens, fuel2.sizes)}`);
   head.push(`grade ${grade.letter} (${grade.score}/100)`);
-  out.push(import_picocolors2.default.bold("\u{1F50B} ") + head.join(import_picocolors2.default.dim(" \xB7 ")));
+  out.push(head.join(import_picocolors2.default.dim(" \xB7 ")));
   out.push(import_picocolors2.default.dim("   " + whereItWentText(receipt)));
   if (impact && fuel2.budget) {
     out.push(import_picocolors2.default.dim(`   ${capacityPhrase(fuel2.capacityFiveHour)} left in this 5h window`));
   }
   if (extras.topTip) {
-    out.push(import_picocolors2.default.dim(`   \u{1F4A1} ${extras.topTip.title}${extras.topTip.impact ? ` (${extras.topTip.impact})` : ""}`));
+    out.push(import_picocolors2.default.dim(`   Tip: ${extras.topTip.title}${extras.topTip.impact ? ` (${extras.topTip.impact})` : ""}`));
   }
   if (extras.fun) {
     const eq = funEquivalences(receipt.totalTokens, extras.repoTokens);
@@ -5261,7 +5416,7 @@ function sigMark(sev) {
 function renderHealth(h, tax, currency = "USD") {
   const out = [];
   out.push("");
-  out.push(import_picocolors2.default.bold("\u{1F9E0} Session health \u2014 keeping the agent sharp"));
+  out.push(import_picocolors2.default.bold("Session health: keeping the agent sharp"));
   out.push("");
   if (!h) {
     out.push(import_picocolors2.default.dim("No recent session in the ledger yet. Run your agent (or import it), then check back."));
@@ -5291,7 +5446,7 @@ function renderHealth(h, tax, currency = "USD") {
   }
   out.push(
     import_picocolors2.default.dim(
-      "Why act early: usable context is only ~50\u201365% of the window (RULER), and recall sags past ~50% fill. Compacting before the wall keeps quality high \u2014 it doesn't make the agent do less."
+      "Why act early: usable context is only ~50 to 65% of the window (RULER), and recall sags past ~50% fill. Compacting before the wall keeps quality high; it doesn't make the agent do less."
     )
   );
   out.push("");
@@ -5303,13 +5458,13 @@ function healthOneLine(h) {
   const parts = [`${dot2} ctx ${Math.round(h.fill * 100)}%`, `${h.calls} turns`];
   const top = h.signals[0];
   if (top && top.severity !== "ok") parts.push(top.key.replace(/-/g, " "));
-  return "\u{1F9E0} " + parts.join(" \xB7 ");
+  return parts.join(" \xB7 ");
 }
 function guardLine(h) {
   const top = h.signals[0];
   const pctFull = Math.round(h.fill * 100);
   const head = `receipt: session ${h.status} (ctx ~${pctFull}%, ${h.calls} turns)`;
-  return top ? `${head} \u2014 ${top.action}` : head;
+  return top ? `${head}. ${top.action}` : head;
 }
 function renderContextTax(t, currency = "USD") {
   if (t.totalTokens === 0) return "";
@@ -5351,7 +5506,7 @@ function healthBlockMarkdown(ph, opts = {}) {
   const worthIt = STATUS_RANK[ph.worst] >= STATUS_RANK.watch;
   if (!worthIt) {
     if (!opts.always) return "";
-    return `\u{1F9E0} Session health \u2014 all ${ph.sessions} session${ph.sessions === 1 ? "" : "s"} stayed healthy (peaked ~${Math.round(ph.peakFill * 100)}% context).`;
+    return `Session health: all ${ph.sessions} session${ph.sessions === 1 ? "" : "s"} stayed healthy (peaked ~${Math.round(ph.peakFill * 100)}% context).`;
   }
   const flagged = ph.analyzed.filter((h) => STATUS_RANK[h.status] >= STATUS_RANK.watch).length;
   const peakK = Math.round(ph.peakContextTokens / 1e3);
@@ -5359,11 +5514,11 @@ function healthBlockMarkdown(ph, opts = {}) {
   const lines = [];
   lines.push("<details>");
   lines.push(
-    `<summary>\u{1F9E0} Session health \u2014 ${flagged} of ${ph.sessions} session${ph.sessions === 1 ? "" : "s"} was ${ph.worst}</summary>`
+    `<summary>Session health: ${flagged} of ${ph.sessions} session${ph.sessions === 1 ? "" : "s"} was ${ph.worst}</summary>`
   );
   lines.push("");
   lines.push(
-    `This PR's AI work spanned **${ph.sessions} session${ph.sessions === 1 ? "" : "s"}**. The longest ran **${ph.longestTurns} turns / ${Math.round(ph.longestMin)} min**, and context peaked at **~${Math.round(ph.peakFill * 100)}% full (${peakK}k/${winK}k)**` + (ph.totalCompactions > 0 ? ` with **~${ph.totalCompactions} auto-compaction${ph.totalCompactions === 1 ? "" : "s"}**` : "") + `. Long, compacted sessions drift \u2014 early decisions fade and summaries drop precise detail \u2014 so these changes are **worth a careful review** for consistency and correctness. Nothing here says the code is wrong; it's a pointer to where to look.`
+    `This PR's AI work spanned **${ph.sessions} session${ph.sessions === 1 ? "" : "s"}**. The longest ran **${ph.longestTurns} turns / ${Math.round(ph.longestMin)} min**, and context peaked at **~${Math.round(ph.peakFill * 100)}% full (${peakK}k/${winK}k)**` + (ph.totalCompactions > 0 ? ` with **~${ph.totalCompactions} auto-compaction${ph.totalCompactions === 1 ? "" : "s"}**` : "") + `. Long, compacted sessions drift: early decisions fade and summaries drop precise detail, so these changes are **worth a careful review** for consistency and correctness. Nothing here says the code is wrong; it's a pointer to where to look.`
   );
   lines.push("");
   for (const s of ph.topSignals) {
@@ -5372,7 +5527,7 @@ function healthBlockMarkdown(ph, opts = {}) {
   }
   lines.push("");
   lines.push(
-    "<sub>Measured from token counts only \u2014 no prompts or code were read. Usable context is ~50\u201365% of the window (RULER); recall sags past ~50% fill.</sub>"
+    "<sub>Measured from token counts only; no prompts or code were read. Usable context is ~50 to 65% of the window (RULER); recall sags past ~50% fill.</sub>"
   );
   lines.push("</details>");
   return lines.join("\n");
@@ -5380,7 +5535,7 @@ function healthBlockMarkdown(ph, opts = {}) {
 function renderHealthHistory(rows, limit = 12, profile) {
   const out = [];
   out.push("");
-  out.push(import_picocolors2.default.bold("\u{1F9E0} Session history \u2014 how your sessions have held up"));
+  out.push(import_picocolors2.default.bold("Session history: how your sessions have held up"));
   out.push("");
   if (rows.length === 0) {
     out.push(import_picocolors2.default.dim("No sessions in the ledger yet. Run your agent (or import it), then check back."));
@@ -5420,7 +5575,7 @@ function degradationProfileLine(p) {
   }
   if (p.lateCompactionRate !== void 0 && p.lateCompactionRate > 0) {
     parts.push(
-      `${Math.round(p.lateCompactionRate * 100)}% of your sessions that crossed 80% full compacted *after* the fact \u2014 try /compact at 60%.`
+      `${Math.round(p.lateCompactionRate * 100)}% of your sessions that crossed 80% full compacted *after* the fact. Try /compact at 60%.`
     );
   }
   return parts.length ? import_picocolors2.default.dim("  " + parts.join("  ")) : "";
@@ -5428,7 +5583,7 @@ function degradationProfileLine(p) {
 function renderAdvice(receipt, recs) {
   const out = [];
   out.push("");
-  out.push(import_picocolors2.default.bold("\u{1F4A1} Advice \u2014 cut the waste, keep the quality"));
+  out.push(import_picocolors2.default.bold("Advice: cut the waste, keep the quality"));
   out.push("");
   if (receipt.totalTokens === 0) {
     out.push(import_picocolors2.default.dim("No usage recorded for this scope yet. Run your agent, then check back."));
@@ -5453,7 +5608,7 @@ function renderAdvice(receipt, recs) {
 
 // src/cli.ts
 var program2 = new Command();
-program2.name("receipt").description("See exactly what your AI coding agent cost \u2014 itemized on every pull request.").version("0.5.0");
+program2.name("receipt").description("See exactly what your AI coding agent cost, itemized on every pull request.").version("0.5.0");
 function repoRoot() {
   return findRepoRoot();
 }
@@ -5518,6 +5673,21 @@ importCmd.command("claude-code").alias("claude").description("Import token usage
     seen
   });
   writeEntries(root, entries, "claude-code");
+});
+importCmd.command("codex").description("Import token usage from Codex CLI session logs.").option("--all", "import every repo, not just this one").option("--branch <branch>", "only this branch").option("--since <iso>", "only calls at or after this time").option("--dir <path>", "Codex sessions dir (default ~/.codex/sessions)").action(async (opts) => {
+  const root = repoRoot();
+  const pricing = Pricing.load(root);
+  const seen = knownRequestIds(ledgerPath(root));
+  const entries = await importCodex({
+    pricing,
+    repoRoot: root,
+    all: Boolean(opts.all),
+    branch: opts.branch,
+    sinceTs: opts.since,
+    dir: opts.dir,
+    seen
+  });
+  writeEntries(root, entries, "codex");
 });
 importCmd.command("generic <file>").description("Import a JSON/JSONL file of usage rows (OpenAI- or Anthropic-shaped).").option("--source <name>", "label the source", "generic").action((file, opts) => {
   const root = repoRoot();
@@ -5616,7 +5786,7 @@ program2.command("wrapped").description("A shareable summary of recent AI spend.
   const share = data.byModel.length ? Math.round((top?.cost ?? 0) / (data.totals.cost || 1) * 100) : 0;
   const lines = [
     "",
-    import_picocolors3.default.bold(`\u{1F9FE} Receipt \u2014 last ${days} days`),
+    import_picocolors3.default.bold(`Receipt: last ${days} days`),
     "",
     `  ${import_picocolors3.default.bold(money(data.totals.cost))} across ${data.totals.calls} calls and ${data.byBranch.length} branches`,
     `  ${tokens(data.totals.tokens)} tokens`,
@@ -5648,7 +5818,7 @@ budgetCmd.command("plan <id>").description("Set your subscription tier for usage
   saveConfig(root, config);
   const p = PLAN_PRESETS[id];
   process.stderr.write(
-    import_picocolors3.default.green("\u2713 ") + `plan set to ${import_picocolors3.default.bold(id)} ` + import_picocolors3.default.dim(`(~${tokens(p.fiveHour)} per 5h, ~${tokens(p.weekly)} per week \u2014 estimates; calibrate for real numbers)
+    import_picocolors3.default.green("\u2713 ") + `plan set to ${import_picocolors3.default.bold(id)} ` + import_picocolors3.default.dim(`(~${tokens(p.fiveHour)} per 5h, ~${tokens(p.weekly)} per week, estimates. Calibrate for real numbers)
 `)
   );
 });
@@ -5658,10 +5828,10 @@ budgetCmd.action(() => {
   const b = config.budget ?? {};
   const wb = resolveBudget(config, root);
   process.stdout.write(
-    `per PR:  ${b.perPr ? money(b.perPr) : "\u2014"}
-per day: ${b.perDay ? money(b.perDay) : "\u2014"}
-plan:    ${config.plan ?? "\u2014"}
-window:  ${wb ? `~${tokens(wb.fiveHour)} / 5h \xB7 ~${tokens(wb.weekly)} / week (${wb.source})` : "\u2014 (set one with `receipt budget plan \u2026`)"}
+    `per PR:  ${b.perPr ? money(b.perPr) : "none"}
+per day: ${b.perDay ? money(b.perDay) : "none"}
+plan:    ${config.plan ?? "none"}
+window:  ${wb ? `~${tokens(wb.fiveHour)} / 5h \xB7 ~${tokens(wb.weekly)} / week (${wb.source})` : "none (set one with `receipt budget plan \u2026`)"}
 `
   );
 });
@@ -5688,7 +5858,7 @@ program2.command("forecast").description("Predict a typical task's impact and yo
   const f = fuel(readLedger(ledgerPath(root)), resolveBudget(config, root), now);
   process.stdout.write(renderForecast(f, now));
 });
-program2.command("advice").alias("tips").description("How to cut wasted tokens \u2014 without making the work worse.").option("--branch <branch>", "branch to scope to (default: current)").option("--base <base>", "base branch to diff against", "main").option("--all", "analyze the whole ledger, ignoring branch").option("--today", "only today's calls").action((opts) => {
+program2.command("advice").alias("tips").description("How to cut wasted tokens, without making the work worse.").option("--branch <branch>", "branch to scope to (default: current)").option("--base <base>", "base branch to diff against", "main").option("--all", "analyze the whole ledger, ignoring branch").option("--today", "only today's calls").action((opts) => {
   const root = repoRoot();
   const receipt = computeReceipt(root, {
     branch: opts.all ? void 0 : opts.branch,

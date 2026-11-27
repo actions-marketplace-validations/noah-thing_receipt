@@ -1,5 +1,5 @@
 name: "AI Cost Receipt"
-description: "Itemized AI cost comment (tokens and dollars) on every pull request. Works with Claude Code, Cursor, Copilot, Aider."
+description: "Itemized AI cost comment (tokens and dollars) on every pull request."
 author: "Noah"
 branding:
   icon: "dollar-sign"
@@ -30,9 +30,9 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v7
       with:
-        node-version: "20"
+        node-version: "24"
     - name: Post receipt
       shell: bash
       working-directory: ${{ github.workspace }}

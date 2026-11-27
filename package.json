@@ -1,36 +1,19 @@
 {
   "name": "@noah-thing/receipt",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "publishConfig": {
     "access": "public"
   },
-  "description": "See exactly what your AI coding agent cost — itemized on every pull request. Token and dollar tracking for Claude Code, Cursor, Copilot, Aider, and any OpenAI- or Anthropic-compatible tool.",
+  "description": "Itemized AI coding agent cost (tokens and dollars) on every pull request.",
   "keywords": [
     "ai",
     "llm",
     "cost",
-    "token",
     "tokens",
-    "pricing",
-    "openai",
-    "anthropic",
-    "claude",
     "claude-code",
-    "cursor",
-    "copilot",
-    "aider",
     "github-action",
     "pull-request",
-    "cost-tracking",
-    "token-counter",
-    "llm-cost",
-    "ai-cost",
-    "finops",
-    "observability",
-    "developer-tools",
-    "cli",
-    "proxy",
-    "dashboard"
+    "cli"
   ],
   "homepage": "https://github.com/noah-thing/receipt#readme",
   "bugs": {
@@ -60,7 +43,7 @@
     "LICENSE"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "scripts": {
     "build": "tsup",
@@ -71,12 +54,13 @@
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
-    "@types/node": "^22.10.2",
+    "@types/node": "^22.20.5",
     "commander": "^12.1.0",
     "picocolors": "^1.1.1",
-    "tsup": "^8.3.5",
-    "tsx": "^4.19.2",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.7.2",
-    "vitest": "^2.1.8"
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5"
   }
 }
